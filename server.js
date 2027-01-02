@@ -1,3 +1,15 @@
-const app = require("./src/app")
-app.listen(3000,()=>{console.log("server on 3000");
-})
+const app = require("./src/app");
+const mongoose = require("mongoose");
+function connectToDB() {
+  mongoose
+    .connect(
+      "",
+    )
+    .then(() => {
+      console.log("DB connected");
+    });
+}
+connectToDB()
+app.listen(3000, () => {
+  console.log("server is running");
+});

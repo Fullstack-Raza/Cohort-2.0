@@ -1,22 +1,20 @@
 const express = require("express");
 const app = express();
-
 app.use(express.json());
 const notes = [];
 app.post("/notes", (req, res) => {
   notes.push(req.body);
-  res.status(201).json({ msg: "note Created" });
+  res.status(201).json({ msg: "created" });
 });
 app.get("/notes", (req, res) => {
-  res.status(200).json({"notes":notes});
+  res.status(200).json({ notes: notes });
 });
 app.delete("/notes/:index", (req, res) => {
   delete notes[req.params.index];
-  res.status(204).json({"msg":"note deleted"});
+  res.status(204).json({ msg: "deleted" });
 });
 app.patch("/notes/:index", (req, res) => {
   notes[req.params.index].msg = req.body.msg;
-  res.status(200).json({"msg":"note changed"});
+  res.status(201).json({ msg: "changed" });
 });
-
 module.exports = app;
